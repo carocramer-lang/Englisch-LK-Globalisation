@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Globalisation – Vocabulary & Practice</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;background:#f8f7f4;font-size:15px}
+.wrap{max-width:800px;margin:0 auto;padding:1.5rem}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 0.75rem;border-bottom:1px solid #e2e0d8;margin-bottom:1.5rem;position:sticky;top:0;background:#f8f7f4;z-index:10;padding-top:0.5rem}
+nav button{padding:6px 14px;font-size:13px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#555;cursor:pointer}
+nav button.active,nav button:hover{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.section{display:none;padding-bottom:3rem}
+.section.active{display:block}
+h1{font-size:22px;font-weight:600;margin-bottom:0.25rem}
+h2{font-size:18px;font-weight:600;margin-bottom:1.25rem;color:#1a1a1a}
+h3{font-size:14px;font-weight:600;margin:1.5rem 0 0.6rem;color:#666;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid #e2e0d8;padding-bottom:4px}
+.vocab-grid{display:grid;gap:10px}
+.vcard{background:#fff;border:1px solid #e2e0d8;border-radius:10px;padding:1rem 1.25rem}
+.vcard .word{font-size:15px;font-weight:600;margin-bottom:3px}
+.vcard .de{font-size:13px;color:#666;margin-bottom:6px}
+.vcard .def{font-size:13px;line-height:1.6;color:#333}
+.vcard .ex{font-size:12px;font-style:italic;color:#888;margin-top:6px;padding-top:6px;border-top:1px solid #eee}
+.fc-controls{display:flex;align-items:center;gap:10px;margin-bottom:1rem;flex-wrap:wrap}
+.fc-controls select{font-size:13px;padding:5px 10px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#1a1a1a}
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.fc{width:100%;max-width:480px;height:170px;perspective:800px;cursor:pointer}
+.fc-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .4s}
+.fc.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:10px;border:1px solid #e2e0d8;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center;background:#fff}
+.fc-back{transform:rotateY(180deg);background:#f4f6f9}
+.fc-front .fw{font-size:20px;font-weight:600;margin-bottom:6px}
+.fc-front .fhint{font-size:12px;color:#aaa}
+.fc-back .fde{font-size:16px;font-weight:600;margin-bottom:8px;color:#1a1a1a}
+.fc-back .fex{font-size:12px;font-style:italic;color:#666;line-height:1.5}
+.fc-nav{display:flex;align-items:center;gap:1rem}
+.fc-counter{font-size:13px;color:#666;min-width:60px;text-align:center}
+.btn{padding:7px 18px;font-size:13px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#1a1a1a;cursor:pointer}
+.btn:hover{background:#f0efeb}
+.btn-primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.btn-primary:hover{background:#333}
+.gf-text{font-size:15px;line-height:2.8;margin-bottom:1.5rem}
+.gf-text input{width:150px;font-size:14px;border:none;border-bottom:2px solid #555;background:transparent;color:#1a1a1a;outline:none;padding:2px 4px;font-family:Arial,sans-serif}
+.gf-text input.correct{border-color:#1D9E75;color:#0a6644}
+.gf-text input.wrong{border-color:#E24B4A;color:#a32d2d}
+.gf-result{font-size:14px;margin-top:1rem;padding:10px 14px;border-radius:8px;display:none;background:#f4f6f9;border:1px solid #ddd}
+.gf-result.show{display:block}
+.quiz-q{margin-bottom:1.25rem;background:#fff;border:1px solid #e2e0d8;border-radius:10px;padding:1.1rem 1.25rem}
+.quiz-q .qtext{font-size:14px;font-weight:600;margin-bottom:0.75rem;line-height:1.5}
+.quiz-opts{display:grid;gap:6px}
+.quiz-opts button{text-align:left;padding:8px 12px;font-size:13px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#1a1a1a;cursor:pointer;line-height:1.4}
+.quiz-opts button:hover:not(:disabled){background:#f4f6f9}
+.quiz-opts button.correct-ans{background:#eaf3de;border-color:#639922;color:#3B6D11}
+.quiz-opts button.wrong-ans{background:#fcebeb;border-color:#E24B4A;color:#a32d2d}
+.score-box{text-align:center;padding:2rem;border:1px solid #e2e0d8;border-radius:10px;display:none;margin-top:1rem;background:#fff}
+.score-box.show{display:block}
+.quiz-score{font-size:26px;font-weight:600;margin-bottom:0.5rem}
+.quiz-score-sub{font-size:14px;color:#666}
+.inv-q{margin-bottom:1.5rem;background:#fff;border:1px solid #e2e0d8;border-radius:10px;padding:1.1rem 1.25rem}
+.inv-q .prompt{font-size:13px;color:#666;margin-bottom:0.5rem}
+.inv-q .words{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.5rem}
+.word-chip{padding:5px 12px;font-size:13px;border:1px solid #ccc;border-radius:20px;background:#f4f6f9;cursor:pointer;user-select:none;color:#1a1a1a}
+.word-chip:hover{background:#fff;border-color:#999}
+.word-chip.placed{background:#dbeafe;border-color:#93c5fd;color:#1e3a5f}
+.inv-answer{min-height:40px;border-bottom:2px solid #555;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;padding-bottom:6px}
+.inv-answer .word-chip{background:#dbeafe;border-color:#93c5fd;cursor:pointer}
+.inv-answer .word-chip:hover{background:#bfdbfe}
+.inv-feedback{font-size:13px;min-height:20px;margin-top:6px;font-weight:500}
+.inv-feedback.ok{color:#1D9E75}
+.inv-feedback.err{color:#E24B4A}
+.header-bar{background:#1a1a1a;color:#fff;padding:1rem 1.5rem;margin:-1.5rem -1.5rem 1.5rem;border-radius:0}
+.header-bar p{font-size:13px;opacity:.7;margin-top:4px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:0.75rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="header-bar">
+  <h1>Globalisation – Vocabulary &amp; Practice</h1>
+  <p>English LK Q1 &nbsp;·&nbsp; Pelizaeus-Gymnasium Paderborn</p>
+</div>
+
+<nav>
+  <button class="active" onclick="show('explain',this)">Vocabulary</button>
+  <button onclick="show('flash',this)">Flashcards</button>
+  <button onclick="show('gap',this)">Gap fill</button>
+  <button onclick="show('quiz',this)">Quiz</button>
+  <button onclick="show('inv',this)">Inversion</button>
+</nav>
+
+<div id="explain" class="section active">
+  <h2>Vocabulary: life and work in a global world</h2>
+  <h3>The global market</h3>
+  <div class="vocab-grid" id="vg1"></div>
+  <h3>The role of English</h3>
+  <div class="vocab-grid" id="vg2"></div>
+  <h3>Changes in the world of work</h3>
+  <div class="vocab-grid" id="vg3"></div>
+</div>
+
+<div id="flash" class="section">
+  <h2>Flashcards</h2>
+  <div class="fc-controls">
+    <select id="fc-filter" onchange="initFC()">
+      <option value="all">All topics</option>
+      <option value="0">The global market</option>
+      <option value="1">The role of English</option>
+      <option value="2">Changes in the world of work</option>
+    </select>
+    <button class="btn" onclick="shuffleFC()">Shuffle</button>
+  </div>
+  <div class="fc-wrap">
+    <div class="fc" id="fc" onclick="flipFC()">
+      <div class="fc-inner">
+        <div class="fc-front"><div class="fw" id="fc-word"></div><div class="fhint">click to reveal</div></div>
+        <div class="fc-back"><div class="fde" id="fc-de"></div><div class="fex" id="fc-ex"></div></div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button class="btn" onclick="prevFC()">&#8592; prev</button>
+      <span class="fc-counter" id="fc-cnt">1 / 1</span>
+      <button class="btn" onclick="nextFC()">next &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<div id="gap" class="section">
+  <h2>Gap fill</h2>
+  <p style="font-size:13px;color:#666;margin-bottom:1.25rem">Complete the sentences with the correct word or phrase.</p>
+  <div class="gf-text" id="gf-text"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkGap()">Check answers</button>
+    <button class="btn" onclick="resetGap()">Reset</button>
+  </div>
+  <div class="gf-result" id="gf-result"></div>
+</div>
+
+<div id="quiz" class="section">
+  <h2>Quiz</h2>
+  <div id="quiz-qs"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkQuiz()">Check answers</button>
+    <button class="btn" onclick="resetQuiz()">Reset</button>
+  </div>
+  <div class="score-box" id="score-box">
+    <div class="quiz-score" id="quiz-score"></div>
+    <div class="quiz-score-sub" id="quiz-sub"></div>
+    <button class="btn" style="margin-top:1rem" onclick="resetQuiz()">Try again</button>
+  </div>
+</div>
+
+<div id="inv" class="section">
+  <h2>Inversion</h2>
+  <p style="font-size:13px;color:#666;margin-bottom:1.25rem">Click the words in the correct order. Click a placed word to remove it.</p>
+  <div id="inv-qs"></div>
+  <button class="btn" onclick="resetInv()">Reset all</button>
+</div>
+</div>
+
+<script>
+const vocab=[
+  {w:"subsidy",de:"Zuschuss; Subvention",ex:"The EU grants subsidies to European farmers.",def:"money given (usually by the state) to encourage or help sb to do sth",cat:0},
+  {w:"labour migrant",de:"Arbeitsmigrant/-in",ex:"Labour migrants often move to the UK for economic opportunities.",def:"a person who moves to a country in order to benefit economically from working there",cat:0},
+  {w:"outsourcing",de:"Outsourcing; Ausgliederung",ex:"Outsourcing is one way companies can cut labour costs.",def:"contracting work to an external company rather than doing it in-house",cat:0},
+  {w:"offshoring",de:"Verlagerung ins Ausland",ex:"We believe offshoring should be restricted so corporations pay their fair share.",def:"basing a business in another country to avoid higher costs or taxes",cat:0},
+  {w:"tax evasion",de:"Steuerhinterziehung",ex:"Hiding money in an offshore account is a common example of tax evasion.",def:"using illegal means to pay less tax (≠ tax avoidance, which is legal)",cat:0},
+  {w:"career development",de:"berufliche Entwicklung",ex:"Career development is a lifelong process.",def:"managing and advancing your career over time through gaining skills and experience",cat:1},
+  {w:"proficiency",de:"Fähigkeit; Kenntnisse",ex:"You need excellent language proficiency to work at this job.",def:"a high level of ability or skill in something",cat:1},
+  {w:"multinational company",de:"internationaler Konzern",ex:"Multinational companies operate in at least two other countries.",def:"a company that operates in several countries",cat:1},
+  {w:"corporate language",de:"Unternehmenssprache",ex:"Many multinationals use English as their corporate language.",def:"the main language used within a company for internal and external communication",cat:1},
+  {w:"umbrella organisation",de:"Dachverband",ex:"The United Nations is an umbrella organisation that coordinates many others.",def:"an organisation that coordinates and oversees many other organisations",cat:1},
+  {w:"multilingualism",de:"Mehrsprachigkeit",ex:"Multilingualism maintains the rich cultural diversity of the EU.",def:"the societal use of many different languages",cat:1},
+  {w:"lingua franca",de:"Verkehrssprache",ex:"English is often used as a lingua franca in international business.",def:"a language used for communication between groups who speak different languages",cat:1},
+  {w:"automation",de:"Automatisierung",ex:"The increase in automation has cost thousands of people their jobs.",def:"the use of technology so that processes run with little or no human input",cat:2},
+  {w:"cognitive function",de:"kognitive Funktion",ex:"AI has developed advanced cognitive functions that allow it to sound human.",def:"mental processes such as thinking, reasoning, and problem-solving",cat:2},
+  {w:"manufacturing",de:"Herstellung; Fertigung",ex:"In manufacturing, people often use AI to analyse data and manage inventory.",def:"the process of making goods in large quantities in a factory",cat:2},
+  {w:"to delegate",de:"delegieren",ex:"Delegating tasks helps workers develop skills and builds trust.",def:"to give a task to sb else so that they do it for you or the team",cat:2},
+  {w:"to augment human skills",de:"menschliche Fähigkeiten erweitern",ex:"Innovators hope AI can augment human skills rather than replace workers.",def:"to improve a person's natural abilities using technology or other tools",cat:2},
+  {w:"displacement",de:"Arbeitsplatzverdrängung",ex:"Widespread AI use could result in widespread job displacement.",def:"when workers are forced to leave their jobs, often due to technology",cat:2},
+  {w:"maintenance",de:"Instandhaltung; Pflege",ex:"The pool is closed due to maintenance.",def:"the work needed to keep sth in good condition or working optimally",cat:2},
+  {w:"shift",de:"Verschiebung; Wechsel",ex:"The new situation caused a shift in public policy.",def:"a notable change in position, attitude, or policy",cat:2},
+];
+
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function buildExplain(){
+  const grids=[document.getElementById('vg1'),document.getElementById('vg2'),document.getElementById('vg3')];
+  vocab.forEach(v=>{
+    const d=document.createElement('div');
+    d.className='vcard';
+    d.innerHTML='<div class="word">'+v.w+'</div><div class="de">'+v.de+'</div><div class="def">'+v.def+'</div><div class="ex">"'+v.ex+'"</div>';
+    grids[v.cat].appendChild(d);
+  });
+}
+
+let fcList=[],fcIdx=0;
+function initFC(){
+  const f=document.getElementById('fc-filter').value;
+  fcList=f==='all'?[...vocab]:vocab.filter(v=>v.cat===parseInt(f));
+  fcIdx=0;renderFC();
+}
+function shuffleFC(){
+  for(let i=fcList.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcList[i],fcList[j]]=[fcList[j],fcList[i]];}
+  fcIdx=0;renderFC();
+}
+function renderFC(){
+  const v=fcList[fcIdx];
+  document.getElementById('fc-word').textContent=v.w;
+  document.getElementById('fc-de').textContent=v.de;
+  document.getElementById('fc-ex').textContent=v.ex;
+  document.getElementById('fc-cnt').textContent=(fcIdx+1)+' / '+fcList.length;
+  document.getElementById('fc').classList.remove('flipped');
+}
+function flipFC(){document.getElementById('fc').classList.toggle('flipped');}
+function nextFC(){if(fcIdx<fcList.length-1){fcIdx++;renderFC();}}
+function prevFC(){if(fcIdx>0){fcIdx--;renderFC();}}
+
+const gapSentences=[
+  {text:"Many governments provide financial support called a ___ to farmers to keep food prices stable.",ans:"subsidy"},
+  {text:"People who move abroad primarily to find work are known as ___ (two words).",ans:"labour migrant"},
+  {text:"The practice of hiring an external firm to handle customer service is called ___.",ans:"outsourcing"},
+  {text:"English serves as a ___ in international meetings where participants speak different native languages (two words).",ans:"lingua franca"},
+  {text:"Hiding income in a foreign bank account to avoid paying tax is an example of ___ (two words).",ans:"tax evasion"},
+  {text:"The rise of ___ in factories has significantly reduced the need for manual labour.",ans:"automation"},
+  {text:"Relocating production to a country with lower taxes is known as ___.",ans:"offshoring"},
+  {text:"When workers are forced out of their jobs by technology, this is called job ___.",ans:"displacement"},
+];
+
+function buildGap(){
+  const container=document.getElementById('gf-text');
+  container.innerHTML='';
+  gapSentences.forEach((s,i)=>{
+    const parts=s.text.split('___');
+    const span=document.createElement('span');
+    span.innerHTML=parts[0]+'<input type="text" id="gf'+i+'" placeholder="?" autocomplete="off">'+parts[1]+' ';
+    container.appendChild(span);
+  });
+}
+function checkGap(){
+  let ok=0;
+  gapSentences.forEach((s,i)=>{
+    const inp=document.getElementById('gf'+i);
+    const val=inp.value.trim().toLowerCase();
+    if(val===s.ans){inp.className='correct';ok++;}
+    else{inp.className='wrong';}
+  });
+  const r=document.getElementById('gf-result');
+  r.className='gf-result show';
+  r.textContent=ok+' / '+gapSentences.length+' correct.'+(ok===gapSentences.length?' Well done!':' Review the highlighted items.');
+}
+function resetGap(){
+  gapSentences.forEach((_,i)=>{const inp=document.getElementById('gf'+i);inp.value='';inp.className='';});
+  document.getElementById('gf-result').className='gf-result';
+}
+
+const quizData=[
+  {q:"Which term describes moving a business function to an external company?",opts:["offshoring","outsourcing","displacement","maintenance"],ans:1},
+  {q:"What does 'tax evasion' mean?",opts:["legally reducing your tax bill","illegally paying less tax","moving profits abroad","receiving government subsidies"],ans:1},
+  {q:"A company that operates in several countries is called a …",opts:["corporate body","umbrella organisation","multinational company","joint venture"],ans:2},
+  {q:"Which word describes replacing human workers with machines or software?",opts:["delegation","automation","offshoring","proficiency"],ans:1},
+  {q:"'Lingua franca' refers to …",opts:["a French language policy","a language used between speakers of different tongues","multilingual education","a corporate language"],ans:1},
+  {q:"Job displacement due to technology means …",opts:["workers gain new skills","workers are retrained","workers are forced to leave their jobs","productivity falls"],ans:2},
+  {q:"What does it mean to 'augment' human skills?",opts:["replace them","enhance them with technology","delegate them to others","automate them"],ans:1},
+  {q:"Which is a cognitive function AI is increasingly able to perform?",opts:["physical assembly","routine data entry only","complex reasoning and problem-solving","manual lifting"],ans:2},
+  {q:"'Offshoring' differs from 'outsourcing' because it specifically involves …",opts:["contracting external firms","moving operations to another country","reducing the workforce","increasing automation"],ans:1},
+  {q:"What does 'proficiency' mean in language learning?",opts:["a beginner level","a high level of ability","a formal qualification","a corporate requirement"],ans:1},
+];
+
+function buildQuiz(){
+  const c=document.getElementById('quiz-qs');c.innerHTML='';
+  quizData.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='quiz-q';
+    const opts=q.opts.map((o,j)=>'<button onclick="pickQ('+i+','+j+',this)" id="qo'+i+'_'+j+'">'+o+'</button>').join('');
+    d.innerHTML='<div class="qtext">'+(i+1)+'. '+q.q+'</div><div class="quiz-opts">'+opts+'</div>';
+    c.appendChild(d);
+  });
+  document.getElementById('score-box').className='score-box';
+}
+const picks={};
+function pickQ(qi,oi,btn){
+  if(picks[qi]&&picks[qi].locked)return;
+  picks[qi]={val:oi,locked:false};
+  btn.closest('.quiz-opts').querySelectorAll('button').forEach(b=>b.classList.remove('correct-ans','wrong-ans'));
+  btn.classList.add('correct-ans');
+}
+function checkQuiz(){
+  let score=0;
+  quizData.forEach((q,i)=>{
+    const p=picks[i];if(!p)return;
+    p.locked=true;
+    q.opts.forEach((_,j)=>{
+      const btn=document.getElementById('qo'+i+'_'+j);
+      btn.disabled=true;btn.classList.remove('correct-ans','wrong-ans');
+      if(j===q.ans)btn.classList.add('correct-ans');
+      else if(j===p.val&&p.val!==q.ans)btn.classList.add('wrong-ans');
+    });
+    if(p.val===q.ans)score++;
+  });
+  const sb=document.getElementById('score-box');sb.className='score-box show';
+  document.getElementById('quiz-score').textContent=score+' / '+quizData.length;
+  const pct=Math.round(score/quizData.length*100);
+  document.getElementById('quiz-sub').textContent=pct>=80?pct+'% – excellent!':pct>=60?pct+'% – good effort, review the ones you missed.':pct+'% – keep practising.';
+}
+function resetQuiz(){Object.keys(picks).forEach(k=>delete picks[k]);buildQuiz();}
+
+const invData=[
+  {starter:"Little",words:["Little","did","we","realise","the extent","of the damage","until","irreversible consequences","began","to unfold"],sol:"Little did we realise the extent of the damage until irreversible consequences began to unfold."},
+  {starter:"Only through",words:["Only through","concerted international","efforts","can","we","hope","to mitigate","the impacts","of overpopulation","on resources"],sol:"Only through concerted international efforts can we hope to mitigate the impacts of overpopulation on resources."},
+  {starter:"Rarely",words:["Rarely","do","we","witness","such unanimous","agreement","among nations","on the necessity","of addressing","poverty and inequality"],sol:"Rarely do we witness such unanimous agreement among nations on the necessity of addressing poverty and inequality."},
+  {starter:"Not until",words:["Not until","we","acknowledge","the interconnectedness","of global issues","can","we","truly formulate","effective solutions"],sol:"Not until we acknowledge the interconnectedness of global issues can we truly formulate effective solutions."},
+  {starter:"Scarcely",words:["Scarcely","had","we","begun","to grapple with","the complexities","of cybersecurity threats","when","new challenges","emerged"],sol:"Scarcely had we begun to grapple with the complexities of cybersecurity threats when new challenges emerged."},
+];
+
+let invState=[];
+function buildInv(){
+  invState=invData.map(d=>({placed:[],chips:[...d.words],done:false}));
+  const c=document.getElementById('inv-qs');c.innerHTML='';
+  invData.forEach((d,i)=>{
+    const div=document.createElement('div');div.className='inv-q';
+    div.innerHTML='<div class="prompt">Rearrange to form a correct inversion sentence. Starts with: <strong>'+d.starter+'</strong></div>'
+      +'<div class="inv-answer" id="ans'+i+'"></div>'
+      +'<div class="words" id="chips'+i+'"></div>'
+      +'<div class="btn-row" style="margin-top:8px"><button class="btn" onclick="checkInv('+i+')">Check</button><button class="btn" onclick="resetInv1('+i+')">Reset</button></div>'
+      +'<div class="inv-feedback" id="fb'+i+'"></div>';
+    c.appendChild(div);
+    renderInv(i);
+  });
+}
+function renderInv(i){
+  const s=invState[i];
+  const ansDiv=document.getElementById('ans'+i);
+  const chipsDiv=document.getElementById('chips'+i);
+  ansDiv.innerHTML='';chipsDiv.innerHTML='';
+  s.placed.forEach((w,j)=>{
+    const chip=document.createElement('span');
+    chip.className='word-chip';chip.textContent=w;
+    chip.onclick=(()=>{const jj=j;return()=>{if(s.done)return;s.chips.push(w);s.placed.splice(jj,1);renderInv(i);};})();
+    ansDiv.appendChild(chip);
+  });
+  shuffleArr([...s.chips]).forEach(w=>{
+    const chip=document.createElement('span');
+    chip.className='word-chip';chip.textContent=w;
+    chip.onclick=()=>{if(s.done)return;s.placed.push(w);s.chips.splice(s.chips.indexOf(w),1);renderInv(i);};
+    chipsDiv.appendChild(chip);
+  });
+}
+function checkInv(i){
+  const s=invState[i];
+  const attempt=s.placed.join(' ');
+  const fb=document.getElementById('fb'+i);
+  if(attempt===invData[i].sol){fb.className='inv-feedback ok';fb.textContent='✓ Correct!';s.done=true;}
+  else{fb.className='inv-feedback err';fb.textContent='Not quite – check your word order.';}
+}
+function resetInv1(i){invState[i]={placed:[],chips:[...invData[i].words],done:false};document.getElementById('fb'+i).textContent='';renderInv(i);}
+function resetInv(){invData.forEach((_,i)=>resetInv1(i));}
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+buildExplain();initFC();buildGap();buildQuiz();buildInv();
+</script>
+</body>
+</html>
